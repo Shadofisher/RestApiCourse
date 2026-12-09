@@ -96,3 +96,7 @@ git clone https://github.com/Shadofisher/RestApiCourse-Solutions.git solutions
 | 5100 | Your Book Finder app |
 | 5200 | Middleware demo |
 | 5300 | Your capstone |
+
+## License
+
+[MIT](LICENSE) © 2026 Graeme Fisher. You may use, adapt and share this course freely, including commercially, as long as the copyright notice is kept.
