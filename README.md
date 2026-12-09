@@ -4,14 +4,17 @@ A complete, hands-on course in building and using REST APIs, from your first HTT
 
 **Everything runs on a single PC.** No cloud account, no database, no Docker, and no `npm install`. You need only Node.js.
 
+**[⬇ Download the latest release](https://github.com/Shadofisher/RestApiCourse/releases/latest)** (`REST-API-Course.zip`, about 320 KB)
+
 ## Quick start
 
-1. Install **Node.js 20+ LTS** from [nodejs.org](https://nodejs.org). On Windows, **Git for Windows** ([git-scm.com](https://git-scm.com)) is also recommended, for Git Bash.
-2. Start the course:
+1. Download **REST-API-Course.zip** from the [latest release](https://github.com/Shadofisher/RestApiCourse/releases/latest) and unzip it anywhere. (Or clone this repository.)
+2. Install **Node.js 20+ LTS** from [nodejs.org](https://nodejs.org). On Windows, **Git for Windows** ([git-scm.com](https://git-scm.com)) is also recommended, for Git Bash.
+3. Start the course:
    - **Windows:** double-click `START-COURSE.cmd`
    - **macOS / Linux:** run `./start-course.sh`
    - **Any OS:** open a terminal in this folder and run `npm start`
-3. Your browser opens the course app at **http://localhost:3000**. Begin with **Module 0: Start here**.
+4. Your browser opens the course app at **http://localhost:3000**. Begin with **Module 0: Start here**.
 
 Check your setup at any time with `npm run doctor`. Full instructions: [reference/how-to-use.md](reference/how-to-use.md).
 
