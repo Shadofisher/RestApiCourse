@@ -179,10 +179,8 @@ async function doctor() {
 
 async function selftest() {
   if (!require('node:fs').existsSync(require('node:path').join(__dirname, 'solutions'))) {
-    console.log(c.yellow('
-  No solutions/ folder found. Reference solutions are kept in a private repository for instructors.'));
-    console.log(c.dim('  Clone it into this folder as solutions/ and run this again.
-'));
+    console.log(c.yellow('\n  No solutions/ folder found. Reference solutions are kept in a private repository for instructors.'));
+    console.log(c.dim('  Clone it into this folder as solutions/ and run this again.\n'));
     process.exitCode = 1;
     return;
   }
