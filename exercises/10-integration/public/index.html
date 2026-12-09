@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Finder</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">📚 Book Finder</div>
+    <div class="tag">A real app powered by YOUR backend → the Bookshelf API</div>
+  </header>
+  <main>
+    <form id="searchForm" class="search">
+      <input id="search" placeholder="Search title or author… (try: asimov, king, the)" autocomplete="off">
+      <select id="genre">
+        <option value="">All genres</option>
+        <option>classic</option><option>sci-fi</option><option>fantasy</option>
+        <option>mystery</option><option>horror</option><option>non-fiction</option>
+      </select>
+      <button>Search</button>
+    </form>
+    <div id="status" class="status"></div>
+    <div id="results" class="grid"></div>
+    <div id="pager" class="pager"></div>
+  </main>
+  <aside id="detail" class="detail" hidden></aside>
+  <footer>Every request this page makes goes to <code>/app/*</code> on its own server, the backend-for-frontend you wrote. Open DevTools → Network to watch.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

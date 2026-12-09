@@ -1,0 +1,57 @@
+'use strict';
+// Course structure shown in the app. Lesson content lives in lessons/NN-*.md.
+
+const levels = [
+  { id: 'L0', name: 'Orientation', color: '#64748b', badge: '🧭', blurb: 'Set up your PC and learn how the course works.' },
+  { id: 'L1', name: 'Foundations', color: '#2563eb', badge: '🌱', blurb: 'How the web talks: HTTP, endpoints, resources, methods, status codes, headers.' },
+  { id: 'L2', name: 'Consuming APIs', color: '#0d9488', badge: '🔌', blurb: 'Query, authenticate and integrate real APIs from code.' },
+  { id: 'L3', name: 'Building APIs', color: '#7c3aed', badge: '🛠️', blurb: 'Build, validate, secure and test your own REST API.' },
+  { id: 'L4', name: 'Expert & Production', color: '#dc2626', badge: '🚀', blurb: 'Caching, design, versioning, async, webhooks, operations - and a capstone.' },
+];
+
+const modules = [
+  { id: '00', level: 'L0', title: 'Start here: setup and how to use this course', minutes: 30, kind: 'Orientation',
+    outcomes: ['Install the required tools', 'Launch the course app and practice API', 'Know how missions, quizzes and projects are graded'] },
+  { id: '01', level: 'L1', title: 'The basics: the web, clients, servers, JSON and APIs', minutes: 75, kind: 'Concepts + first missions',
+    outcomes: ['Explain how a browser or app talks to a server across the internet', 'Read and write JSON confidently', 'Explain what an API is and what makes an API RESTful'] },
+  { id: '02', level: 'L1', title: 'Anatomy of an HTTP request and response', minutes: 60, kind: 'Hands-on missions',
+    outcomes: ['Read and write raw HTTP messages', 'Use curl and the Playground to send any request', 'Explain URLs, query strings, headers and bodies'] },
+  { id: '03', level: 'L1', title: 'Endpoints: what they are and how they are used', minutes: 75, kind: 'Hands-on missions',
+    outcomes: ['Define an endpoint precisely (method + path template + contract)', 'Use path vs query parameters correctly', 'Read endpoint reference docs and design endpoints for a feature'] },
+  { id: '04', level: 'L1', title: 'Resources, URIs and methods (CRUD)', minutes: 75, kind: 'Hands-on missions',
+    outcomes: ['Map CRUD onto GET/POST/PUT/PATCH/DELETE', 'Explain safety and idempotency', 'Work with nested resources'] },
+  { id: '05', level: 'L1', title: 'Status codes and error handling', minutes: 60, kind: 'Status-code bingo',
+    outcomes: ['Choose the right status code for any situation', 'Read and produce RFC 9457 problem details', 'Diagnose failures from responses'] },
+  { id: '06', level: 'L1', title: 'Headers and content negotiation', minutes: 60, kind: 'Hands-on missions',
+    outcomes: ['Negotiate formats with Accept/Content-Type', 'Use HEAD and OPTIONS', 'Understand CORS and correlation IDs'] },
+  { id: '07', level: 'L2', title: 'Querying collections: filter, sort, paginate', minutes: 60, kind: 'Hands-on missions',
+    outcomes: ['Filter, search and sort collections', 'Navigate pages with links', 'Recognise strict vs lenient query handling'] },
+  { id: '08', level: 'L2', title: 'Authentication and authorization', minutes: 75, kind: 'Hands-on missions',
+    outcomes: ['Obtain and use bearer tokens', 'Tell 401 from 403', 'Compare API keys, Basic, JWT and OAuth 2.0'] },
+  { id: '09', level: 'L2', title: 'Consuming APIs from code', minutes: 120, kind: 'Coding project',
+    outcomes: ['Write a reusable API client in JavaScript', 'Handle errors, pagination and retries with backoff', 'Use conditional requests from code'] },
+  { id: '10', level: 'L2', title: 'Using endpoints in your own applications', minutes: 180, kind: 'Coding project (real app)',
+    outcomes: ['Integrate third-party endpoints into a real web application', 'Use the backend-for-frontend pattern to keep secrets off the browser', 'Combine, map, cache and error-handle endpoint calls for a great user experience'] },
+  { id: '11', level: 'L3', title: 'Build your first REST API', minutes: 180, kind: 'Coding project (levels 1-3)',
+    outcomes: ['Build an HTTP server and router from scratch', 'Implement full CRUD with correct semantics', 'Return proper status codes, headers and errors'] },
+  { id: '12', level: 'L3', title: 'Validation, querying and pagination', minutes: 120, kind: 'Coding project (level 4)',
+    outcomes: ['Validate input thoroughly', 'Implement filtering, sorting and pagination', 'Prevent mass assignment'] },
+  { id: '13', level: 'L3', title: 'Securing your API', minutes: 120, kind: 'Coding project (level 5)',
+    outcomes: ['Implement token auth and role-based authorization', 'Apply the OWASP API Security Top 10', 'Harden error handling and limits'] },
+  { id: '14', level: 'L3', title: 'Testing APIs', minutes: 120, kind: 'Mutation-graded project',
+    outcomes: ['Write integration tests with node:test', 'Test headers, bodies and side effects', 'Understand mutation and contract testing'] },
+  { id: '15', level: 'L4', title: 'Caching, concurrency and idempotency', minutes: 120, kind: 'Missions + project (level 6)',
+    outcomes: ['Use ETags for caching and optimistic locking', 'Implement Idempotency-Key', 'Reason about HTTP caching headers'] },
+  { id: '16', level: 'L4', title: 'API design and OpenAPI', minutes: 120, kind: 'Design project',
+    outcomes: ['Apply API design guidelines', 'Write an OpenAPI 3 description', 'Run a design review'] },
+  { id: '17', level: 'L4', title: 'Versioning and evolving APIs', minutes: 90, kind: 'Missions + project (level 7)',
+    outcomes: ['Classify breaking vs non-breaking changes', 'Version and deprecate endpoints', 'Implement cursor pagination'] },
+  { id: '18', level: 'L4', title: 'Async operations and webhooks', minutes: 120, kind: 'Missions + project',
+    outcomes: ['Model long-running work with 202 + job resources', 'Build a secure webhook receiver (HMAC, replay protection)', 'Make receivers idempotent'] },
+  { id: '19', level: 'L4', title: 'Production readiness', minutes: 120, kind: 'Missions + project',
+    outcomes: ['Implement rate limiting', 'Add structured logging, request IDs and health checks', 'Plan deployment, monitoring and graceful shutdown'] },
+  { id: '20', level: 'L4', title: 'Capstone: Library Lending API', minutes: 360, kind: 'Capstone project',
+    outcomes: ['Design and build a complete production-style API', 'Enforce business rules with correct semantics', 'Pass a full acceptance test suite'] },
+];
+
+module.exports = { levels, modules };

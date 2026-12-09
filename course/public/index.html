@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REST API Development: From Beginner to Expert</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%234f46e5'/><text x='32' y='42' font-size='26' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>{ }</text></svg>">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><div class="logo-mark">{ }</div><div>REST API Developer<small>Beginner → Expert</small></div></div>
+      <nav class="nav">
+        <a href="#/" data-nav="home"><span class="ico">🏠</span>Dashboard</a>
+        <a href="#/course" data-nav="course"><span class="ico">🗺️</span>Course map</a>
+        <div class="nav-label">Tools</div>
+        <a href="#/playground" data-nav="playground"><span class="ico">🧪</span>API Playground</a>
+        <a href="#/endpoints" data-nav="endpoints"><span class="ico">📚</span>Endpoint Explorer</a>
+        <a href="#/live" data-nav="live"><span class="ico">📡</span>Live requests</a>
+        <div class="nav-label">Reference</div>
+        <a href="#/ref/how-to-use" data-nav="ref-how-to-use"><span class="ico">❓</span>How to use</a>
+        <a href="#/ref/cheatsheet" data-nav="ref-cheatsheet"><span class="ico">📋</span>Cheat sheet</a>
+        <a href="#/ref/glossary" data-nav="ref-glossary"><span class="ico">🔤</span>Glossary</a>
+        <a href="#/ref/powershell" data-nav="ref-powershell"><span class="ico">🪟</span>PowerShell guide</a>
+        <a href="#/certificate" data-nav="certificate"><span class="ico">🏆</span>Certificate</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="xpbox">
+          <div class="rank" id="rank">…</div>
+          <div class="xp" id="xp"></div>
+          <div class="bar"><i id="xpbar" style="width:0"></i></div>
+        </div>
+        <div class="statusline">
+          <span title="Bookshelf Practice API on http://localhost:4000"><span class="dot" id="apidot"></span><span id="apitext">Practice API…</span></span>
+          <button class="iconbtn" id="theme" title="Toggle dark mode">🌓</button>
+        </div>
+      </div>
+    </aside>
+    <main id="main"></main>
+  </div>
+  <canvas id="confetti"></canvas>
+  <script src="/app.js"></script>
+</body>
+</html>

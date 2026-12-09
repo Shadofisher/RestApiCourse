@@ -1,0 +1,26 @@
+{
+  "name": "rest-api-developer-course",
+  "version": "1.0.0",
+  "description": "REST API Development: From Beginner to Expert - a hands-on course that runs entirely on one PC.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node course/launch.js",
+    "doctor": "node trainer.js doctor",
+    "api": "node practice-api/server.js",
+    "tasks-api": "node exercises/tasks-api/server.js",
+    "book-finder": "node exercises/10-integration/server.js",
+    "receiver": "node exercises/18-webhooks/receiver.js",
+    "middleware-demo": "node exercises/19-production/middleware.js",
+    "capstone": "node exercises/20-capstone/server.js",
+    "check": "node trainer.js check",
+    "quiz": "node trainer.js quiz",
+    "status": "node trainer.js status",
+    "reset": "node trainer.js reset",
+    "selftest": "node trainer.js selftest",
+    "diagrams": "node course/diagrams/build.js"
+  }
+}

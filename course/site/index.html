@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REST API Course</title>
+<meta name="claude:search" content="A complete beginner-to-expert course on REST API development, laid out as a transit-style route map of 21 modules across four levels. Readers open any lesson with its diagrams, code examples and a self-check quiz, plus a cheat sheet, glossary and setup guide. Like an online course syllabus and textbook in one page, for learning HTTP, endpoints and building APIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: clear, encouraging, precise
+   IDEA a transit route map: each level is a line, each module a station you travel to
+   PICTURE the full route map of 21 stations on four coloured lines, filling the first screen
+   COLOUR white ground, deep ink, indigo brand; one colour per level line; night on #0d0f1c
+   TYPE Inter Tight 700/800 headings, Inter text, JetBrains Mono for code
+   LAYOUT laptop: title + key figures across the top, route map full width beneath; phone: title, figures, lines stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f1c);--ink:light-dark(#111827,#e7e9f5);--soft:light-dark(#4b5563,#a7adc6);--faint:light-dark(#f3f4f8,#161a2e);--line:light-dark(#e3e5ee,#272c47);--brand:light-dark(#4338ca,#8b93ff);--code:#0f1424;--codeink:#e3e8f4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brand)}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 14px}
+h3{font-size:19px;margin:22px 0 8px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 16px "Inter Tight",sans-serif;color:var(--ink);text-decoration:none}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font:800 13px "JetBrains Mono",monospace}
+.top nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.top nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--soft);font-weight:500;font-size:15px}
+.top nav a:hover,.top nav a:focus-visible{background:var(--faint);color:var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.lede{font-size:18px;color:var(--soft);max-width:60ch;margin:0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fig{background:var(--faint);border-radius:12px;padding:12px 14px}
+.fig b{display:block;font:800 clamp(24px,3vw,32px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.fig span{font-size:13.5px;color:var(--soft)}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.line{border-radius:16px;padding:16px 16px 8px;background:color-mix(in srgb,var(--c) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.line h3{margin:0 0 2px;color:var(--c);font-size:18px}
+.line p{margin:0 0 10px;font-size:13.5px;color:var(--soft)}
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stops::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:6px;border-radius:3px;background:var(--c)}
+.stops a{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.3;min-height:44px}
+.stops a:hover .t,.stops a:focus-visible .t{color:var(--c);text-decoration:underline}
+.dot{width:32px;height:32px;border-radius:50%;background:var(--bg);border:4px solid var(--c);display:grid;place-items:center;font:700 11.5px "JetBrains Mono",monospace;color:var(--ink)}
+.done .dot{background:var(--c);color:#fff}
+.t small{display:block;color:var(--soft);font-size:12.5px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.pic{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0}
+.pic img{display:block;width:100%;height:auto}
+:root[data-theme=dark] .pic img{filter:invert(.92) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pic img{filter:invert(.92) hue-rotate(180deg)}}
+:root[data-theme=dark] .pic,.dark-pic{background:#0f1222}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pic{background:#0f1222}}
+.alt{background:var(--faint)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 16px "Inter Tight",sans-serif}
+code{font:0.9em "JetBrains Mono",monospace;background:var(--faint);border:1px solid var(--line);padding:1px 5px;border-radius:6px;overflow-wrap:anywhere}
+.note{border-left:4px solid var(--brand);background:var(--faint);padding:12px 16px;border-radius:8px;margin:16px 0}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+/* lesson view */
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px;align-items:start}
+.toc{position:sticky;top:76px;font-size:14px;border-left:2px solid var(--line);padding-left:14px}
+.toc b{display:block;margin-bottom:6px}
+.toc button{display:block;background:none;border:0;padding:4px 0;color:var(--soft);cursor:pointer;text-align:left;font:inherit}
+.toc button:hover,.toc button:focus-visible{color:var(--brand)}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{background:color-mix(in srgb,var(--c,var(--brand)) 12%,var(--bg));color:var(--ink);border-radius:99px;padding:4px 12px;font-size:13.5px}
+article{max-width:780px}
+article h1{display:none}
+article h2{margin-top:40px;padding-top:12px;border-top:1px solid var(--line)}
+article h2:first-of-type{border-top:0;margin-top:8px}
+article img{max-width:100%;height:auto}
+article figure{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+:root[data-theme=dark] article figure{background:#0f1222}
+:root[data-theme=dark] article figure img{filter:invert(.92) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) article figure{background:#0f1222}:root:not([data-theme=light]) article figure img{filter:invert(.92) hue-rotate(180deg)}}
+figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
+.tablewrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+.tablewrap table{font-size:14.5px}
+.callout{margin:18px 0;padding:12px 16px;border-radius:10px;border-left:5px solid var(--soft);background:var(--faint)}
+.callout p{margin:6px 0}
+.callout-tip{border-color:#16a34a}.callout-warning{border-color:#dc2626}.callout-note,.callout-key-idea,.callout-remember{border-color:#0284c7}.callout-real-world,.callout-analogy,.callout-expert{border-color:var(--brand)}.callout-try-it{border-color:#d97706}
+details{background:var(--faint);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:var(--brand)}
+kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+.codeblock{margin:16px 0;border-radius:12px;overflow:hidden;background:var(--code)}
+.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;background:#1c2338;color:#9aa5c4;font:12px "JetBrains Mono",monospace}
+.codebar button{background:#2e3754;color:#e3e8f4;border:0;border-radius:7px;padding:6px 12px;font:12px Inter,sans-serif;cursor:pointer;min-height:32px}
+.codeblock pre{margin:0;padding:14px 16px;overflow-x:auto;color:var(--codeink);font:13.5px/1.55 "JetBrains Mono",monospace}
+.codeblock code{background:none;border:0;padding:0;font-size:inherit;color:inherit;overflow-wrap:normal}
+.tk-str{color:#a5d6a7}.tk-num{color:#f8bd7a}.tk-kw{color:#c4b5fd}.tk-com{color:#7b87a6;font-style:italic}.tk-key{color:#7dd3fc}.tk-flag{color:#f9a8d4}.tk-http{color:#fcd34d;font-weight:700}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:28px 0;background:var(--bg)}
+.box ul{margin:8px 0 0;padding-left:20px}
+.q{margin:18px 0}
+.q h4{margin:0 0 8px;font-size:16px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;margin:6px 0;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.opt:hover,.opt:focus-visible{border-color:var(--brand)}
+.opt.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--bg))}
+.opt.right{border-color:#16a34a;background:color-mix(in srgb,#16a34a 14%,var(--bg))}
+.opt.wrong{border-color:#dc2626;background:color-mix(in srgb,#dc2626 12%,var(--bg))}
+.why{font-size:14.5px;color:var(--soft);margin:6px 0 0}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.btn:focus-visible,.opt:focus-visible,.codebar button:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 60%,transparent);outline-offset:2px}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.pager a{border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.pager a small{display:block;color:var(--soft)}
+.pager a:last-child{text-align:right}
+@media(max-width:1100px){.lgrid{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media(max-width:960px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.map,.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:7px 6px}.top nav a{padding:8px 8px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.view{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><span class="mark">{ }</span>REST API Development</a>
+  <nav><a href="#route">Course map</a><a href="#how">How it works</a><a href="#setup">Get started</a><a href="#ref-cheatsheet">Cheat sheet</a><a href="#ref-glossary">Glossary</a></nav>
+</div></header>
+<main id="app"><section class="band"><div class="wrap"><h1>REST API Development: From Beginner to Expert</h1><p class="lede">Loading the course…</p></div></section></main>
+<script>
+{
+const app = document.getElementById('app');
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
+};
+let D = null;
+
+const LANG = { bash: 'sh', sh: 'sh', powershell: 'sh', js: 'js', javascript: 'js', json: 'json', http: 'http' };
+const RULES = {
+  json: [/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?\b)/g, (m) => m[1] ? (m[2] ? ['tk-key', m[1], m[2]] : ['tk-str', m[0]]) : m[3] ? ['tk-kw', m[0]] : ['tk-num', m[0]]],
+  js: [/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|async|await|return|if|else|for|of|in|new|throw|try|catch|class|require|module|exports|while|typeof|null|undefined|true|false)\b|\b(\d+)\b/g, (m) => m[1] ? ['tk-com', m[0]] : m[2] ? ['tk-str', m[0]] : m[3] ? ['tk-kw', m[0]] : ['tk-num', m[0]]],
+  sh: [/(^|\s)(#[^\n]*)|('[^']*'|"(?:\\.|[^"\\])*")|((?:^|\s)--?[a-zA-Z][\w-]*)|(\$\w+|\$\([^)]*\))/gm, (m) => m[2] ? ['tk-com', m[0]] : m[3] ? ['tk-str', m[0]] : m[4] ? ['tk-flag', m[0]] : ['tk-kw', m[0]]],
+  http: [/^((?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) |HTTP\/[\d.]+ \d{3})|^([\w-]+)(?=:)/gm, (m) => m[1] ? ['tk-http', m[0]] : ['tk-key', m[0]]],
+};
+function highlight(code, lang) {
+  const rule = RULES[LANG[lang] || lang];
+  if (!rule) return esc(code);
+  const [re, classify] = rule;
+  re.lastIndex = 0;
+  let out = ''; let last = 0; let m;
+  while ((m = re.exec(code))) {
+    if (!m[0]) { re.lastIndex++; continue; }
+    out += esc(code.slice(last, m.index));
+    const [cls, text, rest] = classify(m);
+    out += `<span class="${cls}">${esc(text)}</span>${rest ? esc(rest) : ''}`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(code.slice(last));
+}
+
+function station(m, color) {
+  const best = store.get(`rest-course.quiz.${m.id}`, null);
+  const done = best && best >= 0.8;
+  return `<li><a class="${done ? 'done' : ''}" href="#module-${m.id}"><span class="dot">${m.id}</span><span class="t">${esc(m.title)}<small>${esc(m.kind)} · ${m.minutes} min${done ? ' · quiz passed' : ''}</small></span></a></li>`;
+}
+
+function home(anchor) {
+  const s = D.stats;
+  const lines = [
+    { lv: [D.levels[0], D.levels[1]], name: D.levels[1].name, blurb: D.levels[1].blurb, color: D.levels[1].color },
+    ...D.levels.slice(2).map((l) => ({ lv: [l], name: l.name, blurb: l.blurb, color: l.color })),
+  ];
+  app.innerHTML = `<div class="view">
+  <section class="band" id="route"><div class="wrap">
+    <div class="head">
+      <div><h1>REST API Development: From Beginner to Expert</h1>
+      <p class="lede">A hands-on course that starts with how the web talks and ends with you designing, securing, testing and shipping production APIs. Open any station to read its lesson and take its quiz.</p></div>
+      <div class="figs">
+        <div class="fig"><b>${s.modules}</b><span>modules</span></div><div class="fig"><b>~${s.hours} h</b><span>of study</span></div><div class="fig"><b>${s.missions}</b><span>graded missions</span></div>
+        <div class="fig"><b>${s.projects}</b><span>coding projects</span></div><div class="fig"><b>${s.questions}</b><span>quiz questions</span></div><div class="fig"><b>${s.diagrams}</b><span>diagrams</span></div>
+      </div>
+    </div>
+    <div class="map">${lines.map((ln) => `<section class="line" style="--c:${ln.color}"><h3>${esc(ln.name)}</h3><p>${esc(ln.blurb)}</p>
+      <ul class="stops">${D.modules.filter((m) => ln.lv.some((l) => l.id === m.level)).map((m) => station(m, ln.color)).join('')}</ul></section>`).join('')}</div>
+  </div></section>
+  <section class="band alt" id="how"><div class="wrap">
+    <h2>Every module: learn, do, check, quiz</h2>
+    <div class="two">
+      <div><p>Each lesson explains one idea with diagrams, real examples and terminal commands. Then you <b>do</b> it: send real requests to a practice API, or write code. An automated grader <b>checks</b> your work by inspecting the requests you actually sent, or by running tests against your code. A short <b>quiz</b> locks the concepts in; 80% passes.</p>
+      <p>You can read every lesson and take every quiz right here. The graded missions and coding projects run in the free course kit on your own PC (see below).</p>
+      <figure class="pic"><img src="diagrams/00-learning-loop.svg" alt="The learning loop: learn, do, check, quiz"></figure></div>
+      <div><p>The kit runs entirely on one computer. One command starts a local course app with an API Playground, an endpoint explorer, a live view of your requests, progress tracking and a certificate, plus the <b>Bookshelf Practice API</b> that you explore, break and integrate.</p>
+      <figure class="pic"><img src="diagrams/00-course-setup.svg" alt="How the course runs on a single PC"></figure></div>
+    </div>
+  </div></section>
+  <section class="band" id="setup"><div class="wrap">
+    <h2>Get started with the hands-on kit</h2>
+    <div class="two">
+      <div><h3>What you need</h3>
+      <div class="scroll"><table><thead><tr><th>Tool</th><th>Why</th></tr></thead><tbody>
+        <tr><td><b>Node.js 20+ (LTS)</b></td><td>Runs the course app, the practice API and your code. From <a href="https://nodejs.org">nodejs.org</a>; includes npm.</td></tr>
+        <tr><td><b>A web browser</b></td><td>Chrome, Edge, Firefox or Safari</td></tr>
+        <tr><td><b>A code editor</b></td><td><a href="https://code.visualstudio.com">VS Code</a> recommended</td></tr>
+        <tr><td><b>curl</b></td><td>Built into Windows 10/11, macOS and Linux</td></tr>
+        <tr><td>Git for Windows</td><td>Recommended on Windows for Git Bash: <a href="https://git-scm.com">git-scm.com</a></td></tr>
+      </tbody></table></div>
+      <p>No cloud account, database, Docker or <code>npm install</code>. It works offline.</p></div>
+      <div><h3>Start in three steps</h3>
+      <ol class="steps">
+        <li><div>Get the course package, <b>REST-API-Course.zip</b>, from the person who shared this page, and unzip it anywhere.</div></li>
+        <li><div>Windows: double-click <code>START-COURSE.cmd</code>. macOS/Linux: run <code>./start-course.sh</code>. Or run <code>npm start</code> in the folder.</div></li>
+        <li><div>Your browser opens the course at <code>http://localhost:3000</code>. Begin with <a href="#module-00">Module 0: Start here</a>.</div></li>
+      </ol>
+      <div class="note">Check your PC first with <code>npm run doctor</code>. It lists anything missing.</div></div>
+    </div>
+  </div></section>
+  <footer class="band"><div class="wrap">Reference: <a href="#ref-how-to-use">How to use</a> · <a href="#ref-cheatsheet">Cheat sheet</a> · <a href="#ref-glossary">Glossary</a> · <a href="#ref-powershell">PowerShell guide</a></div></footer>
+  </div>`;
+  const target = anchor && document.getElementById(anchor);
+  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+}
+
+function enhance(root) {
+  for (const cb of root.querySelectorAll('.codeblock')) {
+    const code = cb.querySelector('code');
+    const raw = code.textContent;
+    code.innerHTML = highlight(raw, cb.dataset.lang);
+    const btn = cb.querySelector('.btn-copy');
+    if (btn) btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(raw); btn.textContent = 'Copied'; } catch { btn.textContent = 'Select and copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+    });
+  }
+  for (const b of root.querySelectorAll('.toc button')) {
+    b.addEventListener('click', () => document.getElementById(b.dataset.t)?.scrollIntoView({ behavior: 'smooth' }));
+  }
+}
+
+function lesson(id) {
+  const i = D.modules.findIndex((m) => m.id === id);
+  if (i < 0) return home();
+  const m = D.modules[i];
+  const lv = D.levels.find((l) => l.id === m.level);
+  const prev = D.modules[i - 1];
+  const next = D.modules[i + 1];
+  app.innerHTML = `<div class="view"><section class="band" style="--c:${lv.color}"><div class="wrap">
+    <div class="crumb"><a href="#route">Course map</a> › ${esc(lv.name)} › Module ${m.id}</div>
+    <h1>${esc(m.title)}</h1>
+    <div class="chips"><span class="chip">About ${m.minutes} min</span><span class="chip">${esc(m.kind)}</span>${m.outcomes.map((o) => `<span class="chip">${esc(o)}</span>`).join('')}</div>
+    <div class="lgrid" style="margin-top:24px">
+      <div><article>${m.html}</article>
+      ${m.graded.length ? `<div class="box"><b>Graded in the hands-on kit</b><ul>${m.graded.map((g) => `<li>${esc(g)}</li>`).join('')}</ul><p class="why">Run the course kit (<a href="#setup">get started</a>) and press "Check my work" to grade these automatically.</p></div>` : ''}
+      ${m.quiz.length ? `<div class="box" id="quiz"><h2 style="margin-top:0">Quiz: check your understanding</h2><div id="qs"></div><button class="btn" id="submit">Check answers</button> <span id="qmsg" class="why"></span></div>` : ''}
+      <nav class="pager">${prev ? `<a href="#module-${prev.id}"><small>Previous</small>${prev.id} · ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="#module-${next.id}"><small>Next</small>${next.id} · ${esc(next.title)}</a>` : '<span></span>'}</nav></div>
+      <aside class="toc"><b>On this page</b>${m.toc.map((t) => `<button data-t="${esc(t.id)}">${esc(t.text)}</button>`).join('')}${m.quiz.length ? '<button data-t="quiz">Quiz</button>' : ''}</aside>
+    </div></div></section></div>`;
+  enhance(app);
+  if (m.quiz.length) quiz(m);
+  window.scrollTo(0, 0);
+}
+
+function quiz(m) {
+  const box = document.getElementById('qs');
+  const order = m.quiz.map((q) => q.options.map((_, k) => k).sort(() => Math.random() - 0.5));
+  const picks = new Array(m.quiz.length).fill(null);
+  box.innerHTML = m.quiz.map((q, qi) => `<div class="q" data-q="${qi}"><h4>${qi + 1}. ${esc(q.q)}</h4>${order[qi].map((o) => `<button class="opt" data-o="${o}">${esc(q.options[o])}</button>`).join('')}<p class="why" hidden></p></div>`).join('');
+  for (const qEl of box.querySelectorAll('.q')) {
+    for (const b of qEl.querySelectorAll('.opt')) {
+      b.addEventListener('click', () => {
+        if (qEl.dataset.locked) return;
+        qEl.querySelectorAll('.opt').forEach((x) => x.classList.remove('sel'));
+        b.classList.add('sel');
+        picks[Number(qEl.dataset.q)] = Number(b.dataset.o);
+      });
+    }
+  }
+  const btn = document.getElementById('submit');
+  const msg = document.getElementById('qmsg');
+  btn.addEventListener('click', () => {
+    if (btn.dataset.retry) return quiz(m);
+    const left = picks.filter((p) => p === null).length;
+    if (left) { msg.textContent = `Answer all questions first (${left} left).`; return; }
+    let score = 0;
+    box.querySelectorAll('.q').forEach((qEl, qi) => {
+      const q = m.quiz[qi];
+      qEl.dataset.locked = '1';
+      if (picks[qi] === q.answer) score++;
+      qEl.querySelectorAll('.opt').forEach((o) => {
+        const v = Number(o.dataset.o);
+        if (v === q.answer) o.classList.add('right'); else if (v === picks[qi]) o.classList.add('wrong');
+      });
+      const why = qEl.querySelector('.why');
+      why.hidden = false;
+      why.textContent = `${picks[qi] === q.answer ? 'Correct.' : 'Not quite.'} ${q.explain}`;
+    });
+    const pct = score / m.quiz.length;
+    const best = store.get(`rest-course.quiz.${m.id}`, 0);
+    if (pct > best) store.set(`rest-course.quiz.${m.id}`, pct);
+    msg.textContent = `${score} of ${m.quiz.length} correct${pct >= 0.8 ? ': passed.' : '. 80% passes; read the explanations and try again.'}`;
+    btn.textContent = 'Try again';
+    btn.dataset.retry = '1';
+  });
+}
+
+function reference(name) {
+  const r = D.refs[name];
+  if (!r) return home();
+  app.innerHTML = `<div class="view"><section class="band"><div class="wrap"><div class="crumb"><a href="#route">Course map</a> › Reference</div>
+    <div class="lgrid"><article style="max-width:900px">${r.html.replace('<h1', '<h1 style="display:block"')}</article>
+    <aside class="toc"><b>On this page</b>${r.toc.map((t) => `<button data-t="${esc(t.id)}">${esc(t.text)}</button>`).join('')}</aside></div></div></section></div>`;
+  enhance(app);
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  if (!D) return;
+  const h = location.hash.slice(1);
+  if (h.startsWith('module-')) lesson(h.slice(7));
+  else if (h.startsWith('ref-')) reference(h.slice(4));
+  else home(h);
+}
+
+window.addEventListener('hashchange', route);
+fetch('data.json')
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => { D = d; route(); })
+  .catch(() => { app.querySelector('.lede').textContent = 'The course content could not be loaded. Please reload the page.'; });
+}
+</script>
+</body>
+</html>
