@@ -4,7 +4,7 @@ A complete, hands-on course in building and using REST APIs, from your first HTT
 
 **Everything runs on a single PC.** No cloud account, no database, no Docker, and no `npm install`. You need only Node.js.
 
-**[⬇ Download the latest release](https://github.com/Shadofisher/RestApiCourse/releases/latest)** (`REST-API-Course.zip`, about 320 KB)
+**[⬇ Download the latest release](https://github.com/Shadofisher/RestApiCourse/releases/latest)** (`REST-API-Course.zip`, about 320 KB) · **[📖 Read the course online](https://claude.ai/artifact/CSCa49x7JnwUfaweEDTs9A)** (every lesson, diagram and quiz, no install needed)
 
 ## Quick start
 
